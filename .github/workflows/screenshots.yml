@@ -1,0 +1,46 @@
+name: Website Screenshots
+
+on:
+  workflow_dispatch:
+
+
+jobs:
+
+  screenshots:
+
+    runs-on: ubuntu-latest
+
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v4
+
+
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+
+    - name: Install
+      run: |
+        npm install
+        npx playwright install chromium
+
+
+    - name: Run screenshots
+      run: |
+        npm start
+
+
+    - name: Zip results
+      run: |
+        zip -r screenshots.zip screenshots
+
+
+    - name: Upload screenshots
+      uses: actions/upload-artifact@v4
+      with:
+        name: website-screenshots
+        path: screenshots.zip
