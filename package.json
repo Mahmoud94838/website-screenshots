@@ -1,0 +1,11 @@
+{
+  "name": "website-screenshots",
+  "version": "1.0.0",
+  "description": "Capture desktop and mobile screenshots",
+  "scripts": {
+    "start": "node screenshots.js"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}
